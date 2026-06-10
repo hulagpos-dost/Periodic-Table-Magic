@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Periodic Table Mastery</title>
 
   <style>
- * {
+* {
   box-sizing: border-box;
 }
 
@@ -468,10 +469,38 @@ form button:hover {
 }
 
 .result-reason {
-  margin: 18px auto 24px;
-  color: #ff6b6b;
+  margin: 18px auto 12px;
   font-weight: 900;
-  font-size: 20px;
+  line-height: 1.4;
+}
+
+.result-question {
+  display: block;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 950;
+  margin-bottom: 10px;
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+.result-answer-line {
+  display: block;
+  color: #ff4d4d;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 950;
+  line-height: 1.25;
+  text-shadow:
+    0 0 10px rgba(255, 77, 77, 0.45),
+    0 0 24px rgba(255, 77, 77, 0.20);
+}
+
+.final-modes {
+  margin: 16px auto 24px;
+  max-width: 560px;
+  color: #d3d3d3;
+  font-weight: 800;
+  font-size: clamp(15px, 2.4vw, 20px);
   line-height: 1.4;
 }
 
@@ -603,6 +632,22 @@ form button:hover {
     padding: 26px 20px;
   }
 
+  .result-card h2 {
+    font-size: clamp(40px, 13vw, 58px);
+  }
+
+  .result-question {
+    font-size: 23px;
+  }
+
+  .result-answer-line {
+    font-size: 17px;
+  }
+
+  .final-modes {
+    font-size: 15px;
+  }
+
   .result-grid {
     grid-template-columns: 1fr;
   }
@@ -611,41 +656,42 @@ form button:hover {
 </head>
 
 <body>
-<div class="app">
+
+  <div class="app">
   <header>
-    <p class="eyebrow">Hulagpos-UPCAT Review</p>
-    <h1>Periodic Table Magic</h1>
-    <p class="subtitle">Choose your laban.</p>
+    <p class="eyebrow">Chemistry Table Trainer</p>
+    <h1>Periodic Table Mastery</h1>
+    <p class="subtitle">Choose your modes, then choose timed or untimed.</p>
   </header>
 
   <section class="mode-card" id="setupArea">
-    <h2>Select Challenge Type</h2>
+    <h2>Select Chemistry Modes</h2>
 
-   <label class="mode-option">
-  <input type="checkbox" value="symbolToName" checked>
-  <span>
-    <strong>1. Identify Element Name</strong>
-    <small>Symbol flashes. Type the full element name.</small>
+    <label class="mode-option">
+      <input type="checkbox" value="symbolToName" checked>
+      <span>
+        <strong>1. Identify Element Name</strong>
+        <small>Symbol flashes. Type the full element name.</small>
 
-    <div class="mini-toggle" data-setting="symbolToNameBank">
-      <button type="button" class="mini-btn active" data-bank="full">Full Periodic Table</button>
-      <button type="button" class="mini-btn" data-bank="main">Main Elements Only</button>
-    </div>
-  </span>
-</label>
+        <div class="mini-toggle" data-setting="symbolToNameBank">
+          <button type="button" class="mini-btn active" data-bank="full">Full Periodic Table</button>
+          <button type="button" class="mini-btn" data-bank="main">Main Elements Only</button>
+        </div>
+      </span>
+    </label>
 
-  <label class="mode-option">
-  <input type="checkbox" value="nameToSymbol">
-  <span>
-    <strong>2. Identify Element Symbol</strong>
-    <small>Element name flashes. Type the correct symbol. Case sensitive.</small>
+    <label class="mode-option">
+      <input type="checkbox" value="nameToSymbol">
+      <span>
+        <strong>2. Identify Element Symbol</strong>
+        <small>Element name flashes. Type the correct symbol. Case sensitive.</small>
 
-    <div class="mini-toggle" data-setting="nameToSymbolBank">
-      <button type="button" class="mini-btn active" data-bank="full">Full Periodic Table</button>
-      <button type="button" class="mini-btn" data-bank="main">Main Elements Only</button>
-    </div>
-  </span>
-</label>
+        <div class="mini-toggle" data-setting="nameToSymbolBank">
+          <button type="button" class="mini-btn active" data-bank="full">Full Periodic Table</button>
+          <button type="button" class="mini-btn" data-bank="main">Main Elements Only</button>
+        </div>
+      </span>
+    </label>
 
     <label class="mode-option">
       <input type="checkbox" value="groupNumber">
@@ -655,7 +701,7 @@ form button:hover {
       </span>
     </label>
 
-    <h2 class="game-type-title">Select Time Limit</h2>
+    <h2 class="game-type-title">Select Game Type</h2>
 
     <div class="game-type-buttons">
       <button id="untimedBtn" class="type-btn active" type="button">Untimed</button>
@@ -678,7 +724,7 @@ form button:hover {
       </div>
     </div>
 
-    <button id="startBtn">Start Training</button>
+    <button id="startBtn" type="button">Start Training</button>
   </section>
 
   <main id="gameArea" class="game-card hidden">
@@ -725,38 +771,39 @@ form button:hover {
       <button id="restartBtn" type="button">Restart</button>
     </div>
   </main>
-  
+
   <div id="resultOverlay" class="result-overlay hidden">
-  <div class="result-card">
-    <p class="result-kicker">Round Summary</p>
-    <h2 id="resultTitle">ROUND ENDED!</h2>
+    <div class="result-card">
+      <p class="result-kicker">Round Summary</p>
+      <h2 id="resultTitle">ROUND ENDED!</h2>
 
-    <p id="resultReason" class="result-reason">Time is up!</p>
+      <p id="resultReason" class="result-reason">Time is up!</p>
+      <p id="finalModes" class="final-modes">Bakbakan: —</p>
 
-    <div class="result-grid">
-  <div>
-    <span>Questions Cleared</span>
-    <strong id="finalQuestions">0</strong>
+      <div class="result-grid">
+        <div>
+          <span>Questions Cleared</span>
+          <strong id="finalQuestions">0</strong>
+        </div>
+
+        <div>
+          <span>Longest Streak</span>
+          <strong id="finalStreak">0</strong>
+        </div>
+
+        <div>
+          <span>Time</span>
+          <strong id="finalTime">0:00</strong>
+        </div>
+      </div>
+
+      <button id="playAgainBtn" type="button">Play Again</button>
+    </div>
   </div>
-
-  <div>
-    <span>Longest Streak</span>
-    <strong id="finalStreak">0</strong>
-  </div>
-
-  <div>
-    <span>Time</span>
-    <strong id="finalTime">0:00</strong>
-  </div>
-</div>
-
-    <button id="playAgainBtn" type="button">Play Again</button>
-  </div>
-</div>
 </div>
 
   <script>
- const elements = [
+const elements = [
   { symbol: "H", name: "Hydrogen", group: 1 },
   { symbol: "He", name: "Helium", group: null },
 
@@ -1227,10 +1274,28 @@ function endGame(message) {
 
   finalQuestions.textContent = questionCount;
   finalStreak.textContent = longestStreak;
-  resultReason.textContent = message;
+
+  const questionFlashback = currentQuestion
+    ? currentQuestion.shown
+    : "—";
+
+  const modeFlashback = currentQuestion
+    ? currentQuestion.label
+    : "—";
+
+  resultReason.innerHTML = `
+    <span class="result-question">${questionFlashback}</span>
+    <span class="result-answer-line">${message}</span>
+  `;
+
+  const finalModesText = document.getElementById("finalModes");
+
+  if (finalModesText) {
+    finalModesText.textContent = `Bakbakan: ${modeFlashback} | ${gameType === "timed" ? "Timed" : "Untimed"}`;
+  }
 
   if (gameType === "timed") {
-    const timeUsed = initialTime - timeLeft;
+    const timeUsed = initialTime - Math.max(timeLeft, 0);
     finalTime.textContent = formatTime(timeUsed);
   } else {
     const timeUsed = Math.floor((Date.now() - gameStartTime) / 1000);
